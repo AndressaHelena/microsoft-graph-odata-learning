@@ -1,94 +1,153 @@
 # Lab 01: Your First Microsoft Graph Query
 
-**Level:** Beginner · **Time:** 10–15 minutes · **Tool:** Web browser + Microsoft Graph Explorer
+**Level:** Beginner | **Duration:** 10–15 minutes | **Tool:** Browser + Microsoft Graph Explorer
 
-## Objectives
+## Learning objectives
 
-By the end of this lab, you can:
+By the end of this lab, you will be able to:
 
-1. Send a GET request to Microsoft Graph.
-2. Identify useful fields in a JSON response.
-3. Use `$select` to request only specific properties.
+1. Sign in to Microsoft Graph Explorer and recognize the permissions prompt.
+2. Run a read-only Microsoft Graph request.
+3. Identify a successful HTTP response and its JSON properties.
+4. Use `$select` to request specific user properties.
 
 ## Prerequisites
 
-- A web browser.
-- Access to [Microsoft Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer).
-- A Microsoft account or work/school account allowed to sign in to Graph Explorer. Some organizations restrict consent or access.
+- A modern browser and access to [Microsoft Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer).
+- A Microsoft account or work/school account permitted to use Graph Explorer.
+- Permission to read your own basic profile. Organizational policies may require administrator approval.
 
-> Use your own test account if possible. Do not share access tokens or personal data from API responses.
+> **Privacy:** The screenshots below have personal values covered. Never publish access tokens or identifiable user data from your own responses.
 
-## Step 1: Open Graph Explorer
+## Step 1: Sign in to Graph Explorer
 
-1. Open [Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer).
-2. Sign in.
-3. Select the **GET** method and the **v1.0** endpoint.
+1. Open [Microsoft Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer).
+2. Select **Sign in** and choose your account.
+3. Complete the authentication prompts, if required.
 
-## Step 2: Run your first request
+![Microsoft account selection with personal information redacted](../assets/lab-01/01-sign-in.png)
 
-Enter this request and select **Run query**:
+### Understand the consent prompt
+
+If a permissions prompt appears, read the requested permissions carefully before accepting. For this lab, do **not** select **Consent on behalf of your organization**. If the option is already selected, clear it before proceeding, where permitted. You may need help from your tenant administrator if consent is restricted.
+
+> **Screenshot note:** The following image records an actual consent screen where the organization-wide checkbox was selected. **Do not copy that selection for this lab.**
+
+![Graph Explorer permissions prompt with account details redacted](../assets/lab-01/02-consent.png)
+
+## Step 2: Explore the interface
+
+Once signed in, locate:
+
+- **GET:** HTTP method used to read data.
+- **v1.0:** Stable Microsoft Graph API version.
+- **Request URL:** The endpoint you want to query.
+- **Run query:** Executes the request.
+- **Response preview:** Displays the returned data.
+
+![Signed-in Graph Explorer interface](../assets/lab-01/03-graph-explorer.png)
+
+## Step 3: Run your first query
+
+Keep the **GET** method and enter:
 
 ```http
 GET https://graph.microsoft.com/v1.0/me
 ```
 
-**Expected result:** A successful request returns a JSON object describing the signed-in user. The exact fields and values vary by account. If access is denied, review the permissions panel and your organization's sign-in policies.
+Click **Run query**.
 
-## Step 3: Request selected properties
+A successful request returns **200 OK** and a JSON object describing the signed-in user. The exact properties and values depend on the account.
 
-Run:
+![Successful GET me query with HTTP 200 status](../assets/lab-01/04-first-query.png)
+
+Expand the response preview to inspect the JSON structure:
+
+![Expanded JSON response with personal values redacted](../assets/lab-01/04-first-query-expanded.png)
+
+**What to notice:**
+
+- `@odata.context` provides metadata context.
+- `displayName`, `mail`, and `id` are examples of user properties.
+- Some properties may be `null`.
+- A successful response does not necessarily include every property supported by the resource.
+
+## Step 4: Choose properties with `$select`
+
+Replace the request URL with:
 
 ```http
 GET https://graph.microsoft.com/v1.0/me?$select=id,displayName,mail
 ```
 
-**Observe:** Compare the response with Step 2. The response should focus on `id`, `displayName`, and `mail` (a property may be null).
+Click **Run query** again.
 
-| Part | Meaning |
+![GET me with select for id displayName and mail](../assets/lab-01/05-select-properties.png)
+
+| Request component | Purpose |
 | --- | --- |
-| `GET` | Read a resource |
-| `/v1.0/me` | Signed-in user |
-| `?` | Start of query options |
-| `$select=id,displayName,mail` | Request these properties |
+| `GET` | Reads data without changing it |
+| `/v1.0/me` | Refers to the signed-in user |
+| `?` | Starts the query string |
+| `$select=id,displayName,mail` | Requests these specific properties |
 
-## Step 4: Try it yourself
+**Observe:** The JSON response now focuses on the requested fields (plus any service metadata).
 
-Change the request to:
+## Step 5: Modify the selection
+
+Try a different combination:
 
 ```http
 GET https://graph.microsoft.com/v1.0/me?$select=displayName,userPrincipalName
 ```
 
-What changed? Why does the response have fewer properties?
+![GET me with modified select properties](../assets/lab-01/06-modify-select.png)
+
+**Compare the responses:**
+
+- Which fields are present in both results?
+- Which fields disappeared?
+- Why did changing the URL change the JSON response?
 
 ## Knowledge check
 
-1. What does `GET` do?
+1. What does the `GET` method do?
 2. What does `/me` represent?
-3. What does `$select` change?
-4. Is a successful API request possible without the appropriate permissions?
+3. What is the purpose of `$select`?
+4. Does `$select` update data in Microsoft Graph?
+5. Why should you review the permissions prompt before accepting it?
 
 <details>
 <summary>Show answers</summary>
 
 1. It retrieves data.
-2. The signed-in user.
-3. It chooses which properties are requested in the response.
-4. No. The request must be authorized with appropriate permissions.
+2. The currently signed-in user.
+3. It specifies which properties to request in the response.
+4. No. These GET requests are read-only.
+5. Consent determines what access an application is granted; organization-wide consent is not needed for this beginner lab.
 
 </details>
 
 ## Troubleshooting
 
-| Problem | Try this |
+| Symptom | What to check |
 | --- | --- |
-| 401 Unauthorized | Sign in again and verify the session. |
-| 403 Forbidden | Review permissions and tenant policies. |
-| Consent required | Check the permissions tab; an admin may need to approve access. |
-| `mail` is `null` | This can be normal for some account configurations. |
+| `401 Unauthorized` | Sign in again and check the active session. |
+| `403 Forbidden` | Review the permissions and organizational policies. |
+| Consent blocked | Ask your administrator about Graph Explorer access. |
+| `mail` is `null` | This can be normal depending on the account. |
+| Unexpected properties | Confirm the exact `$select` expression and API version. |
 
-## Completed!
+## Lab complete
 
-You have sent your first Graph request and used `$select` to shape the response. Next, explore querying collections with filters and sorting.
+You have authenticated in Graph Explorer, executed a successful request, inspected JSON, and used `$select` to control the properties returned.
 
-[Back to README](../README.md) · [Review fundamentals](../docs/fundamentals.md)
+**Next lab:** Querying collections with `$filter`, `$orderby`, and `$top`.
+
+[Back to the learning path](../README.md) | [Review REST and OData fundamentals](../docs/fundamentals.md)
+
+## References
+
+- [Microsoft Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer)
+- [Use query parameters](https://learn.microsoft.com/en-us/graph/query-parameters)
+- [Get user](https://learn.microsoft.com/en-us/graph/api/user-get)
