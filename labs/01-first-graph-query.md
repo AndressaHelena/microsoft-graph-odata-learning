@@ -11,6 +11,23 @@ By the end of this lab, you will be able to:
 3. Identify a successful HTTP response and its JSON properties.
 4. Use `$select` to request specific user properties.
 
+## 🎬 Video Tutorial
+
+Prefer learning by watching?
+
+Follow this hands-on video tutorial to execute your first
+Microsoft Graph API requests using Graph Explorer.
+
+[![Watch Lab 01 Video](https://img.shields.io/badge/Watch_Video-Guidde-blue?style=for-the-badge)](https://app.guidde.com/share/playbooks/vGECsPd9iedJBu8dF9Xr5N)
+
+**What you'll learn:**
+- Execute your first Microsoft Graph API request.
+- Understand HTTP 200 OK and JSON responses.
+- Retrieve specific properties using OData `$select`.
+- Modify queries and compare results.
+
+> This video complements the step-by-step instructions below.
+
 ## Prerequisites
 
 - A modern browser and access to [Microsoft Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer).
