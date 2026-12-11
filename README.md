@@ -15,32 +15,77 @@
 | 05 | Authentication and permissions | Planned |
 | 06 | Advanced queries and pagination | Planned |
 
-## How a Microsoft Graph request works
+## Anatomy of a Microsoft Graph query
+
+A Graph request combines the **service URL**, **API version**, **resource**, and optional **OData query parameters**. Graph Explorer sends the request with an access token; Microsoft Graph validates permissions before returning a response.
 
 ```mermaid
 flowchart TB
-    A["1. Microsoft Graph endpoint"] --> B["2. API version: v1.0"]
-    B --> C["3. Resource: /me"]
-    C --> D["4. Optional OData options: $select, $filter, $top"]
-    D --> E["5. Permission check and response"]
-    classDef root fill:#17365D,color:#fff,stroke:#17365D;
+    A["1. Microsoft Graph service<br/>graph.microsoft.com"] --> B["2. API version<br/>v1.0"]
+    B --> C["3. Resource<br/>/me"]
+    C --> D["4. Optional query parameters<br/>$select, $filter, $orderby, $top"]
+    D --> E["5. Authentication and authorization<br/>Access token and permissions"]
+    E --> F["6. HTTP response<br/>Status code and JSON"]
+    classDef root fill:#17365D,color:#ffffff,stroke:#17365D;
     classDef step fill:#E8F1FA,color:#142C47,stroke:#7396B8;
     class A root;
-    class B,C,D,E step;
+    class B,C,D,E,F step;
 ```
 
-**Example request:**
+**Build your first request:**
+
+1. Service: `https://graph.microsoft.com`
+2. API version: `/v1.0`
+3. Resource: `/me`
+4. Select properties: `?$select=id,displayName,mail`
 
 ```http
 GET https://graph.microsoft.com/v1.0/me?$select=id,displayName,mail
 ```
 
-- `https://graph.microsoft.com`: Microsoft Graph service
-- `/v1.0`: Stable API version
-- `/me`: Signed-in user resource
-- `$select`: Properties to return
+> **Important:** Graph Explorer handles the access token for signed-in requests. A browser address-bar URL alone does not provide the required bearer token. The response is generally JSON; query support depends on the resource.
 
-> Query options vary by resource. Not every Microsoft Graph endpoint supports every OData operator. Authentication and appropriate permissions are required; Graph Explorer helps you test requests interactively.
+## OData operators reference
+
+Use this visual reference to understand common query options and expressions. **Not every operator or function is supported by every Microsoft Graph resource.**
+
+```mermaid
+flowchart TB
+    API["Microsoft Graph<br/>OData queries"]
+    API --> Q["Query options"]
+    API --> C["Comparison operators"]
+    API --> F["Functions"]
+    API --> P["Pagination"]
+
+    Q --> Q1["$select · choose fields<br/>$filter · restrict results"]
+    Q --> Q2["$orderby · sort<br/>$top · limit items"]
+    Q --> Q3["$expand · related resources<br/>where supported"]
+
+    C --> C1["eq · ne<br/>equal / not equal"]
+    C --> C2["gt · ge<br/>greater / greater or equal"]
+    C --> C3["lt · le<br/>less / less or equal"]
+
+    F --> F1["startswith · endswith<br/>contains (where supported)"]
+    F --> F2["Logical expressions<br/>and · or · not"]
+
+    P --> P1["$top · requested page size"]
+    P --> P2["@odata.nextLink<br/>follow for next page"]
+
+    classDef root fill:#17365D,color:#ffffff,stroke:#17365D;
+    classDef group fill:#DCEAF7,color:#172B4D,stroke:#6C92BA;
+    classDef item fill:#F5F8FC,color:#172B4D,stroke:#B8C9DA;
+    class API root;
+    class Q,C,F,P group;
+    class Q1,Q2,Q3,C1,C2,C3,F1,F2,P1,P2 item;
+```
+
+**Quick example:**
+
+```http
+GET https://graph.microsoft.com/v1.0/me?$select=id,displayName,mail
+```
+
+`$select` chooses properties; comparison operators such as `eq` belong inside `$filter` expressions. For collections, Graph may return `@odata.nextLink` when more results are available. Some advanced directory queries require additional headers and query settings.
 
 ## Start here
 
