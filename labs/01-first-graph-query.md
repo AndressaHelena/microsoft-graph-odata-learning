@@ -64,6 +64,32 @@ Once signed in, locate:
 
 ![Signed-in Graph Explorer interface](../assets/lab-01/03-graph-explorer.png)
 
+### Request configuration tabs
+
+The tabs below the request URL help you inspect or configure a request. You do not need to change them for the read-only `GET /me` exercises.
+
+| Tab | What it does | When you might use it |
+| --- | --- | --- |
+| **Request Body** | Provides the JSON payload sent with requests that accept a body. | Creating an event with `POST /me/events`. A typical `GET /me` request has no body. |
+| **Request Headers** | Lets you inspect or add HTTP headers that control request behavior. | Adding `ConsistencyLevel: eventual` for supported advanced directory queries. |
+| **Modify Permissions** | Shows relevant Microsoft Graph permissions and helps you review or consent to scopes when permitted. | Troubleshooting a permission-related error. Consent may be restricted by your organization. |
+| **Access token** | Lets you inspect the authentication token and its claims or scopes. | Understanding authorization and token expiration. **Never copy or publish the token.** |
+
+### Response tabs
+
+After selecting **Run query**, explore the response area:
+
+| Tab | What it shows |
+| --- | --- |
+| **Response preview** | The response body, typically JSON, and the returned properties. |
+| **Response headers** | HTTP response headers, such as request identifiers and content type, useful for troubleshooting. |
+| **Code snippets** | Example code for calling the selected Microsoft Graph endpoint using supported SDKs or languages. |
+| **Adaptive cards** | A visual card representation when a supported card is available; not every response has one. |
+
+> **For Lab 01:** Focus on the request URL, **Run query**, HTTP status, and **Response preview**. We will revisit headers, permissions, and request bodies in later labs.
+
+
+
 ## Step 3: Run your first query
 
 Keep the **GET** method and enter:
