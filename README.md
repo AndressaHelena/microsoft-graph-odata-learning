@@ -94,6 +94,31 @@ GET https://graph.microsoft.com/v1.0/me?$select=id,displayName,mail
 3. Follow [Lab 01: Your First Microsoft Graph Query](labs/01-first-graph-query.md).
 4. Return to the [fundamentals](docs/fundamentals.md) whenever you need a quick reference.
 
+## 🎓 Learning Challenges: Fork, Practice, Submit
+
+Put your Microsoft Graph knowledge into practice!
+
+Complete hands-on challenges, document your results,
+and contribute to this project through GitHub Pull Requests.
+
+### How it works
+
+1. **Fork** this repository.
+2. **Practice** the exercises using Microsoft Graph Explorer.
+3. **Document** your queries, results, and screenshots.
+4. **Submit** your evidence through a Pull Request.
+5. **Get feedback** and improve your solution.
+
+### 🏆 Start your first challenge
+
+**[Lab 01: Your First Microsoft Graph Challenge](challenges/lab-01-challenge.md)**
+
+For detailed instructions, see the
+[Learning Challenges Guide](challenges/README.md).
+
+> 🔒 Never share access tokens, credentials, or sensitive
+> organizational data in your submissions.
+
 ## Repository structure
 
 ```text
