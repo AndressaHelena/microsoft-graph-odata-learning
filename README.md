@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 01 | REST API and OData fundamentals | [Read](docs/fundamentals.md) |
 | 02 | Your first Microsoft Graph request | [Lab 01](labs/01-first-graph-query.md) |
-| 03 | Selecting and filtering data | Planned |
+| 03 | Selecting and filtering data | [Lab 02](labs/02-odata-queries.md) |
 | 04 | Working with SharePoint data | Planned |
 | 05 | Authentication and permissions | Planned |
 | 06 | Advanced queries and pagination | Planned |
