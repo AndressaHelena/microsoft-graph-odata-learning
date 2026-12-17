@@ -15,7 +15,7 @@ Follow each lab at your own pace. Once you finish, you can submit an optional ch
 | 03 | Selecting and filtering data | [Lab 02](labs/02-odata-queries.md) | Coming soon |
 | 04 | Working with SharePoint data | [Lab 03](labs/03-sharepoint-data.md) | Coming soon |
 | 05 | Authentication and permissions | [Lab 04](labs/04-authentication-permissions.md) | Coming soon |
-| 06 | Advanced queries and pagination | [Lab 05](labs/05-advanced-agination.md) | Coming soon |
+| 06 | Advanced queries and pagination | [Lab 05](labs/05-advanced-queries-pagination.md) | Coming soon |
 
 ## Anatomy of a Microsoft Graph query
 
