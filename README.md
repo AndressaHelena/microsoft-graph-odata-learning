@@ -12,10 +12,10 @@ Follow each lab at your own pace. Once you finish, you can submit an optional ch
 | --- | --- | --- | --- |
 | 01 | REST API and OData fundamentals | [Read](docs/fundamentals.md) | — |
 | 02 | Your first Microsoft Graph request | [Lab 01](labs/01-first-graph-query.md) | [Challenge 01](challenges/lab-01-challenge.md) |
-| 03 | Selecting and filtering data | [Lab 02](labs/02-odata-queries.md) | Coming soon |
-| 04 | Working with SharePoint data | [Lab 03](labs/03-sharepoint-data.md) | Coming soon |
-| 05 | Authentication and permissions | [Lab 04](labs/04-authentication-permissions.md) | Coming soon |
-| 06 | Advanced queries and pagination | [Lab 05](labs/05-advanced-queries-pagination.md) | Coming soon |
+| 03 | Selecting and filtering data | [Lab 02](labs/02-odata-queries.md) | [Challenge 02](challenges/lab-02-challenge.md) |
+| 04 | Working with SharePoint data | [Lab 03](labs/03-sharepoint-data.md) | [Challenge 03](challenges/lab-03-challenge.md) |
+| 05 | Authentication and permissions | [Lab 04](labs/04-authentication-permissions.md) | [Challenge 04](challenges/lab-04-challenge.md) |
+| 06 | Advanced queries and pagination | [Lab 05](labs/05-advanced-queries-pagination.md) | [Challenge 05](challenges/lab-05-challenge.md) |
 
 ## Anatomy of a Microsoft Graph query
 
@@ -106,16 +106,24 @@ microsoft-graph-odata-learning/
 ├── assets/
 │   ├── lab-01/
 │   ├── lab-02/
-│   └── lab-03/
+│   ├── lab-03/
+│   ├── lab-04/
+│   └── lab-05/
 ├── challenges/
 │   ├── README.md
-│   └── lab-01-challenge.md
+│   ├── lab-01-challenge.md
+│   ├── lab-02-challenge.md
+│   ├── lab-03-challenge.md
+│   ├── lab-04-challenge.md
+│   └── lab-05-challenge.md
 ├── docs/
 │   └── fundamentals.md
 ├── labs/
 │   ├── 01-first-graph-query.md
 │   ├── 02-odata-queries.md
-│   └── 03-sharepoint-data.md
+│   ├── 03-sharepoint-data.md
+│   ├── 04-authentication-permissions.md
+│   └── 05-advanced-queries-pagination.md
 ├── scripts/
 │   └── validate_pr.py
 ├── submissions/
@@ -136,7 +144,7 @@ Read the [Learning Challenges Guide](challenges/README.md) for submission requir
 
 ## What's next?
 
-Upcoming modules cover **authentication and permissions**, followed by **advanced queries and pagination**. Challenges for Labs 02 and 03 are planned.
+The initial learning path is complete: five labs and five optional challenges. Continue by completing challenges and submitting evidence through Pull Requests.
 
 ## References
 
