@@ -6,14 +6,16 @@
 
 ## Learning path
 
-| Module | Topic | Status |
-| --- | --- | --- |
-| 01 | REST API and OData fundamentals | [Read](docs/fundamentals.md) |
-| 02 | Your first Microsoft Graph request | [Lab 01](labs/01-first-graph-query.md) |
-| 03 | Selecting and filtering data | [Lab 02](labs/02-odata-queries.md) |
-| 04 | Working with SharePoint data | Planned |
-| 05 | Authentication and permissions | Planned |
-| 06 | Advanced queries and pagination | Planned |
+Follow each lab at your own pace. Once you finish, you can submit an optional challenge through a Pull Request.
+
+| Module | Topic | Learning material | Challenge |
+| --- | --- | --- | --- |
+| 01 | REST API and OData fundamentals | [Read](docs/fundamentals.md) | — |
+| 02 | Your first Microsoft Graph request | [Lab 01](labs/01-first-graph-query.md) | [Challenge 01](challenges/lab-01-challenge.md) |
+| 03 | Selecting and filtering data | [Lab 02](labs/02-odata-queries.md) | Coming soon |
+| 04 | Working with SharePoint data | [Lab 03](labs/03-sharepoint-data.md) | Coming soon |
+| 05 | Authentication and permissions | Planned | — |
+| 06 | Advanced queries and pagination | Planned | — |
 
 ## Anatomy of a Microsoft Graph query
 
@@ -94,46 +96,47 @@ GET https://graph.microsoft.com/v1.0/me?$select=id,displayName,mail
 3. Follow [Lab 01: Your First Microsoft Graph Query](labs/01-first-graph-query.md).
 4. Return to the [fundamentals](docs/fundamentals.md) whenever you need a quick reference.
 
-## 🎓 Learning Challenges: Fork, Practice, Submit
-
-Put your Microsoft Graph knowledge into practice!
-
-Complete hands-on challenges, document your results,
-and contribute to this project through GitHub Pull Requests.
-
-### How it works
-
-1. **Fork** this repository.
-2. **Practice** the exercises using Microsoft Graph Explorer.
-3. **Document** your queries, results, and screenshots.
-4. **Submit** your evidence through a Pull Request.
-5. **Get feedback** and improve your solution.
-
-### 🏆 Start your first challenge
-
-**[Lab 01: Your First Microsoft Graph Challenge](challenges/lab-01-challenge.md)**
-
-For detailed instructions, see the
-[Learning Challenges Guide](challenges/README.md).
-
-> 🔒 Never share access tokens, credentials, or sensitive
-> organizational data in your submissions.
-
 ## Repository structure
 
 ```text
 microsoft-graph-odata-learning/
-├── README.md
-├── LICENSE                  # Keep your existing license
+├── .github/
+│   ├── PULL_REQUEST_TEMPLATE/
+│   └── workflows/
+├── assets/
+│   ├── lab-01/
+│   ├── lab-02/
+│   └── lab-03/
+├── challenges/
+│   ├── README.md
+│   └── lab-01-challenge.md
 ├── docs/
 │   └── fundamentals.md
-└── labs/
-    └── 01-first-graph-query.md
+├── labs/
+│   ├── 01-first-graph-query.md
+│   ├── 02-odata-queries.md
+│   └── 03-sharepoint-data.md
+├── scripts/
+│   └── validate_pr.py
+├── submissions/
+│   └── README.md
+├── LICENSE
+└── README.md
 ```
+
+## 🎓 Learning challenges
+
+**Learn → Practice → Demonstrate.** Challenges are optional extensions of the labs, linked directly in the **Learning path** table above.
+
+**Fork → Complete the lab → Document your evidence → Open a Pull Request.**
+
+Read the [Learning Challenges Guide](challenges/README.md) for submission requirements. Pull Requests are checked automatically for the expected structure and reviewed before merging.
+
+> 🔒 Never include access tokens, credentials, or sensitive personal or organizational data in submissions.
 
 ## What's next?
 
-Upcoming labs will introduce `$filter`, `$orderby`, pagination, SharePoint lists, and authentication concepts with clear explanations and practical examples.
+Upcoming modules cover **authentication and permissions**, followed by **advanced queries and pagination**. Challenges for Labs 02 and 03 are planned.
 
 ## References
 
