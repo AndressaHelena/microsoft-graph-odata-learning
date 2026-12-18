@@ -1,6 +1,6 @@
 # Lab 01 Submission
 
-**GitHub username:** @yourusername
+**GitHub username:** @AndressaHelena
 
 ## Queries executed - Evidence
 
@@ -16,7 +16,7 @@
 
 ## What I learned
 
-Write 2–4 sentences in your own words.
+I learned that without $select, Microsoft Graph returns the default properties. With $select, I can request only the properties I need, reducing the response size.
 
 ## Privacy checklist
 
